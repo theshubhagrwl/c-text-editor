@@ -18,8 +18,12 @@ STDIN_FILENO is a macro defined in <unistd.h>. At least for a POSIX compliant sy
 &= is BITWISE AND
 
 ## Raw input and output
-* Read the input from user 
-* Reposition the cursor
-* Clear the screen on exit
+Display the cursor -> abAppend(&ab, "\x1b[?25h", 6),
+* Read the input from user
+  * This is done via mapping the ascii values of keys 
+* Once a keypress is detected, we clear the entire screen 
 * Get window size via <sys/ioctl.h>
-* Map the arrow and other keys to move the cursor
+* Since we are writing on the screen after every keypress we do not make to make small writes, instead we will do a single big write using Append Buffer. In case of multiple write, there can be flicker effect.
+
+
+****

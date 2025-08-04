@@ -368,7 +368,7 @@ void editorRefreshScreen(){
   abAppend(&ab, buf, strlen(buf));
 
   // abAppend(&ab, "\x1b[H", 3);
-  abAppend(&ab, "\x1b[?25h", 6);
+  abAppend(&ab, "\x1b[?25h", 6); //cursor 
 
   write(STDOUT_FILENO, ab.b, ab.len);
   abFree(&ab);
